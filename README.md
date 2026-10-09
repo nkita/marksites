@@ -109,3 +109,17 @@ npm test
 ```
 
 Markdownの解析には [marked](https://marked.js.org/)、表示スタイルには [github-markdown-css](https://github.com/sindresorhus/github-markdown-css)、コードのシンタックスハイライトには [highlight.js](https://highlightjs.org/) を使用しています。
+
+## Mermaid
+
+言語を `mermaid` としたコードブロックには「図を表示」が追加されます。
+初期表示は図で、矢印アイコン付きの「コードを表示」「図を表示」ボタンで切り替えます。
+コピーは図の表示中も元のコードを対象とします。テーマ切り替えにも追従します。
+構文エラー時はコードと赤字のエラーメッセージを表示します。
+
+`markdownToHtml(markdown, { mermaid: false })` で無効にできます（既定は有効）。
+`highlight`とは独立した設定です。Markdown原文・差分ではコードを維持します。
+Mermaidを含むページだけに約3.6 MBの実行コードを内包し、CDNなしで動作します。
+strict設定を使用し、図のクリック操作は無効です。外部画像・追加アイコンパックなどを指定する図はオフライン保証の対象外です。
+
+Mermaidの描画エラーはコードブロックのヘッダー内で右寄せにし、「図を表示」ボタンのすぐ左に赤字で「無効なMermaid構文です」と表示する。英語UIでは「Invalid Mermaid syntax.」と表示し、本文は元のコードに戻す。

@@ -34,7 +34,8 @@
     "github-slugger": "^2.0.0",
     "highlight.js": "^11.11.1",
     "ignore": "^7.0.6",
-    "marked": "18.0.6"
+    "marked": "18.0.6",
+    "mermaid": "11.17.2"
   },
   "devDependencies": {
     "@types/node": "26.1.1",

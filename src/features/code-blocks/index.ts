@@ -2,9 +2,11 @@ import hljs from "highlight.js/lib/common";
 import type { Renderer } from "marked";
 import { escapeHtml } from "../../utils/html.js";
 import { renderCopyIcon, renderWrapIcon } from "../../utils/icons.js";
+import { mermaidControl, mermaidError, mermaidPanel, mermaidStyles, renderMermaidController, renderMermaidRuntime } from "../mermaid/index.js";
 
 export interface CodeBlocksFeature {
   renderScript(): string;
+  renderMermaidAssets(): { styles: string; scripts: string[] };
 }
 
 function renderCodeBlockScript(): string {
@@ -72,6 +74,7 @@ function renderCodeBlock(
   code: string,
   language?: string,
   highlighted = false,
+  diagram = false,
 ): string {
   const languageClass = `${highlighted ? "hljs " : ""}${
     language ? `language-${escapeHtml(language)}` : ""
@@ -82,25 +85,32 @@ function renderCodeBlock(
 
   return `<div class="code-block">
   <div class="code-toolbar">
-    ${languageLabel}
-    <div class="code-tools">
+    ${languageLabel}${diagram ? mermaidError : ""}
+    <div class="code-tools">${diagram ? mermaidControl : ""}
       <button type="button" class="code-tool" data-code-action="wrap" aria-label="長い行を折り返す" aria-pressed="false">${renderWrapIcon()}<span class="code-tool-label">折り返す</span></button>
       <button type="button" class="code-tool" data-code-action="copy" aria-label="コードをコピー">${renderCopyIcon()}<span class="code-tool-label">コピー</span></button>
     </div>
   </div>
-  <pre><code${languageClass ? ` class="${languageClass}"` : ""}>${code}</code></pre>
+  <pre><code${languageClass ? ` class="${languageClass}"` : ""}>${code}</code></pre>${diagram ? mermaidPanel : ""}
 </div>\n`;
 }
 
 export function createCodeBlocksFeature(
   renderer: Renderer,
   highlight: boolean,
+  mermaid = false,
 ): CodeBlocksFeature {
   let hasCodeBlocks = false;
+  let hasMermaid = false;
 
   renderer.code = ({ text, lang }) => {
     hasCodeBlocks = true;
     const requestedLanguage = lang?.trim().split(/\s+/, 1)[0];
+
+    if (mermaid && requestedLanguage?.toLowerCase() === "mermaid") {
+      hasMermaid = true;
+      return renderCodeBlock(escapeHtml(text), requestedLanguage, false, true);
+    }
 
     if (highlight && requestedLanguage && hljs.getLanguage(requestedLanguage)) {
       const result = hljs.highlight(text, {
@@ -115,5 +125,8 @@ export function createCodeBlocksFeature(
 
   return {
     renderScript: () => (hasCodeBlocks ? renderCodeBlockScript() : ""),
+    renderMermaidAssets: () => hasMermaid
+      ? { styles: mermaidStyles, scripts: [renderMermaidRuntime(), renderMermaidController()] }
+      : { styles: "", scripts: [] },
   };
 }

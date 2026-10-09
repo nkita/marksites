@@ -7,6 +7,8 @@ export interface RenderOptions {
   language?: string;
   /** Enable syntax highlighting for fenced code blocks. Defaults to true. */
   highlight?: boolean;
+  /** Add an offline diagram toggle to Mermaid code blocks. Defaults to true. */
+  mermaid?: boolean;
   /** Add a table of contents generated from headings. Defaults to true. */
   tableOfContents?: boolean | TableOfContentsOptions;
   /** Add the document diff view when history is available. Defaults to true. */

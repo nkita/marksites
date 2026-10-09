@@ -8,20 +8,20 @@ const fixtures = [
     name: "basic document",
     markdown: "# Title\n\nParagraph with [link](https://example.com).\n",
     options: {},
-    hash: "d0c8b1084efc1d57dd86f6eef2b1b7db5700ff1a68cfc2153b0fefc2054478c4",
+    hash: "8c773ccb0da994292578a24cd850e3afbea6a9cd7f379d657727adc81e6aad96",
   },
   {
     name: "interactive table",
     markdown:
       "# Data\n\n| Name | Value |\n| --- | ---: |\n| two | 2 |\n| ten | 10 |\n",
     options: {},
-    hash: "cbfae3dd4fcab4eb4538d64b2eaf1810a041d5e6e6a1c366c0d729416aa52822",
+    hash: "6935bd1952f70d66f900cde622e576750d539aefdab27509185b2e975c9a1f78",
   },
   {
     name: "disabled optional assets",
     markdown: "# One\n\n## Two\n",
     options: { tableOfContents: false, highlight: false },
-    hash: "afbff822b1af5bbbedb88ec5a2998b07557b103518b0c5429bb3f97fac6e8699",
+    hash: "98b3df9c7ec679f8fcec3e5bdc8e9b9b092fdda87d4e6a1f758d0bf23edaf302",
   },
   {
     name: "directory navigation",
@@ -52,7 +52,7 @@ const fixtures = [
         ],
       },
     },
-    hash: "edc61f88daf55524182f8410ca00f803e917d33648667d80cab2f1e697a7ba92",
+    hash: "fb4fd19b2504ff7b37544b7f36165c1146837950a6dd8ffb084f841d3223b5ba",
   },
 ];
 

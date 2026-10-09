@@ -13,6 +13,7 @@ import { createImageViewerFeature } from "./image-viewer/index.js";
 import { createSidebarFeature } from "./sidebar/index.js";
 import { createTableOfContentsFeature } from "./table-of-contents/index.js";
 import { createTablesFeature } from "./tables/index.js";
+import { renderMermaidController, renderMermaidRuntime } from "./mermaid/index.js";
 
 export function scriptBody(script: string): string {
   return /^<script[^>]*>([\s\S]*)<\/script>$/.exec(script)?.[1] ?? "";
@@ -39,6 +40,8 @@ function createKnownFeatureScriptBodies(): Set<string> {
   );
   const tables = createTablesFeature(true);
   return new Set([
+    scriptBody(renderMermaidRuntime()),
+    scriptBody(renderMermaidController()),
     scriptBody(code.renderScript()),
     scriptBody(createHeaderFeature().script),
     scriptBody(renderFileTreeScript(true)),

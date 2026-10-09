@@ -59,7 +59,7 @@ export function renderMarkdown(
     minDepth: tocOptions.minDepth ?? 1,
     maxDepth: tocOptions.maxDepth ?? 6,
   });
-  const codeBlocks = createCodeBlocksFeature(renderer, highlight);
+  const codeBlocks = createCodeBlocksFeature(renderer, highlight, options.mermaid !== false);
 
   const content = marked.parse(markdown, {
     ...options.markedOptions,
@@ -67,6 +67,7 @@ export function renderMarkdown(
     async: false,
   });
   const toc = tableOfContents.render();
+  const mermaid = codeBlocks.renderMermaidAssets();
   const { markup: fileTree, sidebar: fileSidebar } = createFileTreeFeature(
     options.fileTree,
   );
@@ -136,6 +137,7 @@ export function renderMarkdown(
     },
     assets: {
       styles: [
+        mermaid.styles,
         sidebar.styles,
         `${selectionFeature.styles}\n.selection-actions [data-selection-action="comment"]{display:none}`,
         imageViewer.styles,
@@ -154,6 +156,7 @@ export function renderMarkdown(
         sidebar.script,
         toc.script,
         `\n${codeBlocks.renderScript()}\n`,
+        ...mermaid.scripts,
         `${selectionFeature.script}\n`,
         ...(imageViewer.script ? [`${imageViewer.script}\n`] : []),
         ...tables.scripts.map((script) => `${script}\n`),
