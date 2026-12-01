@@ -57,6 +57,10 @@
 
 ハンドルはPointer Eventsによるマウス・タッチ・ペンのドラッグと左右矢印キーを受け付ける。列幅は48px以上に制限し、表全体の幅を列幅の合計へ同期する。本文幅を超えた表は横スクロールできる。明示的な`colgroup`または結合された見出しセルを持つ表は変更しない。
 
+### `panel-resizer/index.ts`
+
+- `createPanelResizerFeature(enabled)`: ファイルサイドバーまたは文書サイドバーがある場合だけ、デスクトップ表示で両サイドバーの境界をドラッグ・キーボードで幅変更するハンドルを追加するスタイルとブラウザJavaScriptを返す。幅は`--file-sidebar-width`と`--document-sidebar-width`で適用し、URLへ保存する。
+
 ### `table-sorter/index.ts`
 
 - `createTableSorterFeature(enabled)`: 表の見出しへ昇順、降順、元の順序を循環するクライアント側ソートを追加する。

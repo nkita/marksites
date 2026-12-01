@@ -19,6 +19,7 @@ import type { DocumentDiffVersion } from "./features/document-diff/index.js";
 import { createDocumentViewFeature } from "./features/document-view/index.js";
 import { createTablesFeature } from "./features/tables/index.js";
 import { createHeadingCopyFeature } from "./features/heading-copy/index.js";
+import { createPanelResizerFeature } from "./features/panel-resizer/index.js";
 import { renderDocument } from "./template/document.js";
 import type { RenderOptions } from "./types.js";
 import { escapeHtml } from "./utils/html.js";
@@ -110,6 +111,9 @@ export function renderMarkdown(
     annotations: "",
     annotationCount: 0,
   });
+  const panelResizer = createPanelResizerFeature(
+    fileSidebar !== "" || sidebar.markup !== "",
+  );
   const header = createHeaderFeature({
     documentNavigation: breadcrumbs,
     documentMetadata: modifiedAt,
@@ -146,6 +150,7 @@ export function renderMarkdown(
         documentDiff.styles,
         tables.styles,
         headingCopy.styles,
+        panelResizer.styles,
       ],
       scripts: [
         header.script,
@@ -161,6 +166,7 @@ export function renderMarkdown(
         ...(imageViewer.script ? [`${imageViewer.script}\n`] : []),
         ...tables.scripts.map((script) => `${script}\n`),
         headingCopy.script,
+        panelResizer.script,
       ],
     },
   });

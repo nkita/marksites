@@ -14,7 +14,7 @@ test("generates a table of contents with GitHub-style heading IDs", () => {
   assert.match(html, /href="#document">Document<\/a>/);
   assert.match(html, /<h2 id="getting-started">/);
   assert.match(html, /<h2 id="getting-started-1">/);
-  assert.match(html, /grid-template-columns: minmax\(0, 1fr\) 300px/);
+  assert.match(html, /grid-template-columns: minmax\(0, 1fr\) var\(--document-sidebar-width, 300px\)/);
   assert.match(html, /grid-template-areas: "content toc"/);
   assert.match(html, /body\.markdown-body/);
   assert.match(html, /padding: 32px 0 0/);

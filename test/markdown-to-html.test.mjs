@@ -95,7 +95,7 @@ test("keeps representative standalone HTML byte-compatible", () => {
 
   assert.equal(
     createHash("sha256").update(html).digest("hex"),
-    "ce866551d8de58a1b303841d5c71fb39fb9e21a467988348dfe11e13f1c602a6",
+    "8fad1e374805badab7d636607b72b9bb2c88b0d35e83128292f1673062c9558d",
   );
 });
 

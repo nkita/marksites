@@ -100,7 +100,7 @@ test("renders a GitHub-style file tree with a current page", () => {
   assert.match(html, /grid-template-areas: "files content toc"/);
   assert.match(
     html,
-    /file-sidebar-collapsed \{[^}]*grid-template-columns: minmax\(0, 1fr\) 300px; grid-template-areas: "content toc"/,
+    /file-sidebar-collapsed \{[^}]*grid-template-columns: minmax\(0, 1fr\) var\(--document-sidebar-width, 300px\); grid-template-areas: "content toc"/,
   );
   assert.match(html, /data-sidebar-tab="toc"><span>目次<\/span>/);
   assert.doesNotMatch(html, /data-sidebar-tab="files"/);
@@ -218,7 +218,7 @@ test("renders a GitHub-style file tree with a current page", () => {
   assert.match(html, /\.file-tree-popover \{ position: absolute; z-index: 15/);
   assert.match(
     html,
-    /\.file-sidebar \{ grid-area: files; position: fixed; z-index: 45;[^}]*width: 280px;[^}]*border-right: 1px solid/,
+    /\.file-sidebar \{ grid-area: files; position: fixed; z-index: 45;[^}]*width: var\(--file-sidebar-width, 280px\);[^}]*border-right: 1px solid/,
   );
   assert.doesNotMatch(html, /class="file-sidebar-toggle-icon"/);
   assert.doesNotMatch(html, /\.file-sidebar-(?:open|close) \{/);

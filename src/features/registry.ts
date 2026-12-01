@@ -10,6 +10,7 @@ import {
 } from "./file-tree/index.js";
 import { createHeaderFeature } from "./header/index.js";
 import { createImageViewerFeature } from "./image-viewer/index.js";
+import { createPanelResizerFeature } from "./panel-resizer/index.js";
 import { createSidebarFeature } from "./sidebar/index.js";
 import { createTableOfContentsFeature } from "./table-of-contents/index.js";
 import { createTablesFeature } from "./tables/index.js";
@@ -49,6 +50,7 @@ function createKnownFeatureScriptBodies(): Set<string> {
     scriptBody(renderedToc.script),
     scriptBody(annotations.script),
     scriptBody(createImageViewerFeature(true).script),
+    scriptBody(createPanelResizerFeature(true).script),
     ...tables.scripts.map(scriptBody),
     scriptBody(createDocumentViewFeature("same", false).script),
     scriptBody(createDocumentViewFeature("after", true).script),
