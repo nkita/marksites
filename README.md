@@ -23,6 +23,8 @@ Markdownを、GitHub風のスタンドアロンHTMLへ変換します。生成HT
 
 ## インストール
 
+Node.js 22.12 以上が必要です（Mermaid 12 の要件に合わせています）。
+
 ```sh
 npm install
 npm run build
@@ -120,7 +122,7 @@ Markdownの解析には [marked](https://marked.js.org/)、表示スタイルに
 
 `markdownToHtml(markdown, { mermaid: false })` で無効にできます（既定は有効）。
 `highlight`とは独立した設定です。Markdown原文・差分ではコードを維持します。
-Mermaidを含むページだけに約3.6 MBの実行コードを内包し、CDNなしで動作します。
-strict設定を使用し、図のクリック操作は無効です。外部画像・追加アイコンパックなどを指定する図はオフライン保証の対象外です。
+Mermaid 12（`mermaid/dist/mermaid.min.js`）を使い、Mermaidを含むページだけに約5.9 MBの実行コードを内包し、CDNなしで動作します。Mermaid 12の実行にはSafari 17.4以降などES2024対応ブラウザが必要です。
+strict設定を使用し、Mermaid 11までの見た目を保つためdagreレイアウトとclassicの描画スタイルを既定にします（図ごとのフロントマター指定が優先されます）。図のクリック操作は無効です。外部画像・追加アイコンパックなどを指定する図はオフライン保証の対象外です。
 
 Mermaidの描画エラーはコードブロックのヘッダー内で右寄せにし、「図を表示」ボタンのすぐ左に赤字で「無効なMermaid構文です」と表示する。英語UIでは「Invalid Mermaid syntax.」と表示し、本文は元のコードに戻す。

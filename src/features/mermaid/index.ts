@@ -9,7 +9,7 @@ export function renderMermaidRuntime(): string {
     createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"),
     "utf8",
   ).replace(/<\/script/gi, "<\\/script");
-  return `<script>${runtime}\nmermaid.initialize({startOnLoad:false,securityLevel:'strict'});\n</script>`;
+  return `<script>${runtime}\nmermaid.initialize({startOnLoad:false,securityLevel:'strict',layout:'dagre',look:'classic'});\n</script>`;
 }
 
 export const mermaidControl = `<button type="button" class="code-tool mermaid-toggle" data-mermaid-toggle aria-expanded="false"><svg class="action-icon switch-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11m-3-3 3 3-3 3M13.5 11h-11m3-3-3 3 3 3"/></svg><span class="code-tool-label">図を表示</span></button>`;
@@ -39,7 +39,7 @@ function draw(state){
     if(state.theme===selectedTheme&&state.panel.querySelector('svg'))return;
     state.panel.setAttribute('aria-busy','true');
     try{
-      mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:selectedTheme,suppressErrorRendering:true,fontFamily:'Arial, sans-serif'});
+      mermaid.initialize({startOnLoad:false,securityLevel:'strict',layout:'dagre',look:'classic',theme:selectedTheme,suppressErrorRendering:true,fontFamily:'Arial, sans-serif'});
       const {svg}=await mermaid.render('marksites-mermaid-'+(++nextId),state.code.textContent,state.panel);
       if(revision!==state.revision||!state.show)return;
       state.panel.innerHTML=svg;

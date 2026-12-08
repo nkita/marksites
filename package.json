@@ -27,7 +27,7 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "dependencies": {
     "github-markdown-css": "5.9.0",
@@ -35,7 +35,7 @@
     "highlight.js": "^11.11.1",
     "ignore": "^7.0.6",
     "marked": "18.0.6",
-    "mermaid": "11.17.2"
+    "mermaid": "12.4.1"
   },
   "devDependencies": {
     "@types/node": "26.1.1",

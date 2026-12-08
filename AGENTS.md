@@ -7,7 +7,7 @@
 
 ## 技術スタックとコマンド
 
-- Node.js 20 以上、npm、TypeScript、ESM、`tsc`
+- Node.js 22.12 以上、npm、TypeScript、ESM、`tsc`
 - Node.js 組み込みテストランナー。テストは `test/` 配下に置く。
 - `npm run build`: TypeScript を `dist/` にコンパイルする。
 - `npm run check`: ファイルを生成せず型チェックする。
